@@ -6,3 +6,7 @@
 5. Build static inspection site.
 6. Compile isolated diagnostics and prepare CI.
 7. Validate locally. Hold publication for access and rights review.
+
+## Review handoff
+
+Source audit, reconstruction, 13 renders, five films, local website, firmware builds and automated checks are implemented. See docs/validation.md for scope. The owner will upload manually. Public release, physical validation and rights review are pending.

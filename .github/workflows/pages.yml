@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2025-2026 Kartikey Verma
+# SPDX-License-Identifier: GPL-3.0-only
+name: Approved Pages deployment
+on: workflow_dispatch
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    if: github.event.repository.private == false && vars.AUTHOR_APPROVED_PAGES == 'yes' && github.ref == 'refs/heads/main'
+    environment: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci && npm run build
+        working-directory: website
+        env:
+          VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+      - uses: actions/deploy-pages@v4
