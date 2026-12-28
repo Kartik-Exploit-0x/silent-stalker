@@ -1,3 +1,5 @@
-# Project status
+# Where I’m at
 
-The source audit, board reconstruction, inspection site, diagnostic builds and media are available. The author approved public release of the engineering files and Gerber archive. See [validation](docs/validation.md) and the [roadmap](ROADMAP.md) for remaining electrical and manufacturing checks.
+I have a physical V1.0 board and two diagnostic builds that compile. I’m keeping the board disconnected until I’ve sorted out the battery protection circuit.
+
+My [test notes](docs/validation.md) cover the checks I can do without powering the board. The [roadmap](ROADMAP.md) lists the changes I want to make next.

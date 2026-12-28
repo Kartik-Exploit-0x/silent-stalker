@@ -1,4 +1,4 @@
-# SILENT STALKER 
+# SILENT STALKER
 
 ![SILENT STALKER product banner](media/banners/hero.webp)
 
@@ -6,27 +6,37 @@
 [![Software · GPL v3 only](https://img.shields.io/badge/Software-GPL--3.0--only-243b55)](LICENSES/GPL-3.0-only.txt)
 [![Media · CC BY-SA 4.0](https://img.shields.io/badge/Media%20%26%20docs-CC--BY--SA--4.0-176a79)](LICENSES/CC-BY-SA-4.0.txt)
 
-**Engineered from scratch. Open by design.** Kartikey Verma’s MINI CAM DRONE puts an ESP32-S3, inertial sensor, camera connector and four brushed motor channels on an X-shaped two-layer board.
+I built a micro-drone around a two-layer PCB that doubles as the frame. Follow one arm from the center of the board and you’ll see the motor driver, the two-pin header, and finally the cutout that holds an 8520 motor.
 
-> **V1.0 is an experimental prototype. Keep battery and USB disconnected.** The protection circuit requires correction or independent clearance. No warranty, certification or validated flight. Read [safety and assembly](SAFETY.md) first.
+I called the project **MINI CAM DRONE** when I started drawing it in EasyEDA. That name stuck around in the files. This is my first hardware revision, and I haven’t validated flight yet.
 
-[Hardware evidence](docs/hardware.md) · [3D model](models/gltf/stalker.glb) · [Diagnostics](firmware/README.md) · [Validation](docs/validation.md) · [License map](LICENSE.md)
+> **Keep USB and the battery disconnected on V1.0.** I found a problem with the battery protection wiring around U2, Q1 and R5. I’ve [documented the connections](SAFETY.md) so you can check them against the schematic.
 
 ![Silent rotating reconstruction](media/animations/inspection.gif)
 
-## Hardware downloads
+## My design files
 
 [EasyEDA project](hardware/easyeda/Cam-Drone-ESP32-S3-N16R8.epro2) · [Schematic PDF](hardware/schematics/Cam-Drone-ESP32-S3-N16R8-Schematic.pdf) · [Assembly PDF](hardware/assembly/Cam-Drone-ESP32-S3-N16R8-Assembly.pdf) · [BOM spreadsheet](hardware/bom/Cam-Drone-ESP32-S3-N16R8-BOM.xlsx)
 
-[Gerbers and drills](hardware/gerbers/mini-cam-drone-2-reference.zip) come from a separate KiCad export labeled MINI CAM DRONE 2. Its revision is unconfirmed. [Read the comparison](hardware/gerbers/README.md) before using these files for inspection.
+I’ve kept the [Gerbers and drill files](hardware/gerbers/mini-cam-drone-2-reference.zip) separate. They came from a KiCad export called MINI CAM DRONE 2. The [pad names match](hardware/gerbers/README.md), but I can’t confirm the exact revision. Please don’t send this set for fabrication.
 
-## How the board works
+## How I wired the board
 
-The design calls for ESP32-S3-WROOM-1-N16R2. The author reports an installed N16R8 with 16 MB flash and 8 MB PSRAM. The workbook lists 73 parts. The four 8520 motors appear separately in assembly data.
-
-The motors draw power directly from VOUT. The ESP32 controls each motor through a separate switch. Two smaller regulators supply the camera interface.
+The four motors draw power from VOUT. I used a separate SI2302A MOSFET for each motor so the ESP32 can switch them individually. The controller runs on 3.3 V, and the camera connector gets its own 1.5 V and 2.8 V supplies.
 
 ![Power from USB and the cell branches to the ESP32, camera and four motors. The ESP32 reads the IMU and controls the motor switches.](media/diagrams/power.svg)
+
+## What I’d change on the next board
+
+**The microSD pins.** I drew the schematic for an ESP32-S3-WROOM-1-N16R2, then fitted an **N16R8** with 16 MB of flash and 8 MB of PSRAM. That matters because the N16R8 uses GPIO35–37 for its memory. Those are the same three pins I routed to the card slot.
+
+**The battery monitor.** I routed the midpoint of R23 and R24 to GPIO38. That pin has no ADC, so I’ll need to move the divider to an analog input before I can read the voltage.
+
+The protection circuit comes first. If you’re reviewing my layout, I’d especially appreciate a second pair of eyes on the path from CN2 through SW2 and the connections around U2.
+
+## Pin map
+
+I took these assignments from the PCB nets. I still need to check continuity on the physical board.
 
 | GPIO | Design connection |
 | --- | --- |
@@ -39,7 +49,9 @@ The motors draw power directly from VOUT. The ESP32 controls each motor through 
 | 38 | Voltage divider on a non-ADC pin |
 | 0 / EN | Boot / reset |
 
-These assignments describe source nets only. See [placement and routing data](hardware/pcb/board.json). The STEP model and fabrication review are pending.
+[Full pin map and power paths](docs/hardware.md) · [Placement and routing data](hardware/pcb/board.json)
+
+## A closer look
 
 | Component side | Reverse side |
 | --- | --- |
@@ -47,14 +59,27 @@ These assignments describe source nets only. See [placement and routing data](ha
 
 ![Exploded placement study](media/renders/exploded.png)
 
-[Macro studies](media/renders) · [Animation posters](media/animations) · [Rebuild instructions](docs/reproduce.md)
+The component positions come from my EasyEDA layout. The package shapes and propellers are approximate. Use the [3D model](models/gltf/stalker.glb) to explore the board and the [assembly drawings](hardware/assembly/Cam-Drone-ESP32-S3-N16R8-Assembly.pdf) to check part references.
 
-The model uses source positions and approximate bodies. Display units are millimetres. Do not use it for machining or clearance sign-off.
+[Close-ups](media/renders) · [Animations](media/animations) · [How to rebuild the model](docs/reproduce.md)
 
-## Reproduce the preview
+## Running the viewer locally
 
-In website, run `npm ci`, `npm run build` and `npm run preview` with Node 24. GitHub Pages is pending approval. The viewer works locally without a backend. In firmware, run `python -m platformio run` with [the pinned toolchain](firmware/README.md). Do not upload to V1.0.
+With Node 24 installed, run these commands from the repository root.
 
-## Attribution and terms
+```sh
+cd website
+npm ci
+npm run build
+npm run preview
+```
 
-Cite Kartikey Verma, *SILENT STALKER*, v0.1.0-alpha, hardware V1.0. See [CITATION.cff](CITATION.cff). © 2025–2026 Kartikey Verma for original contributions. Hardware uses CERN-OHL-S-2.0, code GPL-3.0-only, original documentation and creative works CC-BY-SA-4.0. [Third-party rights and unresolved issues](THIRD_PARTY_NOTICES.md) remain separate.
+The [diagnostic firmware](firmware/README.md) builds with PlatformIO. So far I have build results for both configurations. I haven’t run them on the board. **Don’t flash V1.0.** See [what I’ve checked](docs/validation.md) for the details.
+
+## Using my work
+
+I’ve licensed my hardware designs under [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt), my code under [GPL-3.0-only](LICENSES/GPL-3.0-only.txt), and my documentation and media under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). See the [license map and warranty disclaimer](LICENSE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+If you use this design in your research, please [cite the project](CITATION.cff).
+
+**Kartikey Verma** · © 2025–2026

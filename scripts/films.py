@@ -72,7 +72,7 @@ def frame(k,t):
   if i<5:
    pic=stills[i];im.paste(pic,(370,96),pic)
   dr.rectangle((0,0,352,H),'#071626');label(dr,32,57,'MINI CAM DRONE   /   V1.0',16,blue)
-  label(dr,32,205,title,36);label(dr,32,272,['27 October 2025','Native PCB data','Author-reported board','Placement study','Bench code only','Flight validation pending'][i],18)
+  label(dr,32,205,title,36);label(dr,32,272,['My schematic, October 2025','I drew the arms into the PCB','My V1.0 board','I fitted the N16R8','I still need to test the hardware','I haven’t validated flight yet'][i],18)
   label(dr,32,470,'Illustration   /   '+str(i+1)+' of 6',16,blue)
  return im
 out=Path('media/animations');out.mkdir(exist_ok=True)
@@ -97,6 +97,3 @@ for k,duration in [('inspection',8),('intro',10),('assembly',18),('architecture'
  for suffix,opts in [('webm',['-c:v','libvpx-vp9','-threads','3','-speed','5','-crf','30','-b:v','0']),('gif',['-vf','fps=10,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer'])]:
   sp.run([exe,'-loglevel','error','-y','-i',dest+'.mp4',*opts,dest+'.'+suffix],check=True)
  print(k,flush=True)
-
-
-

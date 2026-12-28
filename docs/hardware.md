@@ -1,6 +1,6 @@
-# Board evidence
+# My V1.0 board notes
 
-V1.0 originated as MINI CAM DRONE on 27 October 2025. The schematic, assembly parts table and workbook identify ESP32-S3-WROOM-1-N16R2. The owner reports an N16R8 installed with 16 MB flash and 8 MB PSRAM. Readback is pending. File names alone do not establish the fitted variant.
+I started this design as MINI CAM DRONE on 27 October 2025. My schematic, assembly table and BOM still list the ESP32-S3-WROOM-1-N16R2. I fitted an N16R8 with 16 MB of flash and 8 MB of PSRAM. I haven’t verified the memory sizes in firmware yet.
 
 ## Power paths
 
@@ -27,7 +27,7 @@ See Espressif’s [GPIO table](https://docs.espressif.com/projects/esp-idf/en/st
 
 ## Assembly reconciliation
 
-All 77 board reference names occur on the expected assembly drawing side. The workbook lists 73 units in 34 rows. Boot1 corresponds to Boot, Green-yellowLed1 to IO2. Those are proposed aliases. Four 8520 mounts M1–M4 appear in the design and assembly, absent from the workbook. Do not order directly from this list. Confirm cell, camera, propellers and motor wiring separately.
+I counted 77 placements across the two sides of the PCB. The spreadsheet lists 73 parts in 34 rows. The four 8520 motors account for the difference. Boot1 corresponds to Boot, Green-yellowLed1 to IO2. I’m treating those names as likely matches. You’ll find the four motor mounts under M1–M4 in the assembly drawings. Do not order directly from this list. Confirm cell, camera, propellers and motor wiring separately.
 
 The nominal stack sums to about 1.600 mm including masks. There are 594 top and 255 bottom straight segments, two copper arcs, 75 vias and two GND pours. The visualization uses straight chords for the two short copper arcs and excludes pours, exact hole plating and silk. It samples motor-slot arcs at intervals of at most three degrees, bridges path gaps up to 0.1271 mm and cleans self-intersections. Body dimensions, lead forms, motor heights, propellers, shield graphics, solder and colors are illustrative. No vendor solids, lens or battery are represented. Check RF clearance independently.
 

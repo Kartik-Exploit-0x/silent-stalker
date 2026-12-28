@@ -19,7 +19,7 @@ class Boundary extends React.Component<React.PropsWithChildren,{failed:boolean}>
  static getDerivedStateFromError(){return {failed:true}}
  render(){return this.state.failed?fallback:this.props.children}
 }
-const systems:Record<string,string>={U8:'Controller · design calls for N16R2, installed N16R8 reported',U1:'Single-cell charger',U2:'Protection controller · wiring under review',U3:'3.3 V regulator',Q2:'H1 low-side switch',Q3:'H2 low-side switch',Q4:'H3 low-side switch',Q5:'H4 low-side switch','MPU-1':'Six-axis inertial sensor',U5:'OV2640 flex connector',CARD1:'Storage · PSRAM conflict',USB1:'USB programming and power',M2:'Brushed motor mount',M1:'Brushed motor mount',M3:'Brushed motor mount',M4:'Brushed motor mount'}
+const systems:Record<string,string>={U8:'Controller · I fitted an N16R8 in place of the N16R2',U1:'Single-cell charger',U2:'Protection controller · wiring under review',U3:'3.3 V regulator',Q2:'H1 low-side switch',Q3:'H2 low-side switch',Q4:'H3 low-side switch',Q5:'H4 low-side switch','MPU-1':'Six-axis inertial sensor',U5:'OV2640 flex connector',CARD1:'Storage · PSRAM conflict',USB1:'USB programming and power',M2:'Brushed motor mount',M1:'Brushed motor mount',M3:'Brushed motor mount',M4:'Brushed motor mount'}
 const available=!!document.createElement('canvas').getContext('webgl2')
 function App(){
  const reduced=useReducedMotion()
@@ -34,7 +34,7 @@ function App(){
  <div className="stage">
  <motion.div className="title" initial={{opacity:reduced?1:0,y:reduced?0:14}} animate={{opacity:1,y:0}}>
  <small>V1.0　 /　 ESP32-S3　 /　 Experimental</small><h1>Silent<br/>Stalker</h1>
- <p>Engineered from scratch.<br/>Open by design.</p>
+ <p>I built the frame and the circuit on one PCB.</p>
  <a href="#docs">Read the guides ↘</a>　<a href="#files">Files ↓</a>
  </motion.div>
  <div className="model"><Boundary><Suspense fallback={fallback}>{available?<Viewer s={s} pick={pick}/>:fallback}</Suspense></Boundary></div>
@@ -47,12 +47,12 @@ function App(){
  <div><strong>{p.value}</strong>　{systems[s.refName]||p.footprint} · {p.side===1?'Top':'Bottom'}<br/><small>{[...new Set(Object.values(p.nets).filter(n=>n.startsWith('GPIO')))].join(' ')||p.footprint}</small></div></div>
  <p className="hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Bodies and propellers approximate</p>
  </section>
- <section id="hardware"><small>Electrical architecture</small><h2>How the board works</h2><img className="my-6 w-full max-w-5xl" src="./media/diagrams/power.svg" alt="Power and signal paths between the supply, controller, camera, IMU and motor switches"/>
- <p className="warn">Keep USB and battery disconnected. The protection circuit needs review. Flight validation is pending.</p>
+ <section id="hardware"><small>Electrical architecture</small><h2>How I wired the board</h2><img className="my-6 w-full max-w-5xl" src="./media/diagrams/power.svg" alt="Power and signal paths between the supply, controller, camera, IMU and motor switches"/>
+ <p className="warn">Keep USB and the battery disconnected. I need to resolve the protection wiring before I can test this board.</p>
  <div className="flex flex-wrap gap-2">{Object.entries(systems).slice(0,13).map(([r,text])=><a key={r} className="chip" href="#lab" onClick={()=>pick(r)}>{r} · {text.split(' ·')[0]}</a>)}</div>
  <article dangerouslySetInnerHTML={{__html:marked.parse(guide) as string}}/></section>
  <section id="docs"><h2>Guides</h2>{[safety,setup,contribute].map((md,i)=><details key={i}><summary>{['Safety and assembly','Diagnostics and troubleshooting','Contributing'][i]}</summary><article dangerouslySetInnerHTML={{__html:marked.parse(md) as string}}/></details>)}</section>
- <section id="files"><h2>Project files</h2><p>The Gerber archive is for inspection only. Its revision is unconfirmed.</p>
+ <section id="files"><h2>My design files</h2><p>I’ve included the Gerbers for comparison. I can’t confirm which revision they came from, so please don’t use them for fabrication.</p>
  {__assets.map(a=><a className="download" key={a} download href={'./'+a}>{a}　↓</a>)}
  <footer>© 2025–2026 Kartikey Verma · Hardware CERN-OHL-S-2.0 · Code GPL-3.0-only · Media and documentation CC BY-SA 4.0</footer></section>
  </main>
