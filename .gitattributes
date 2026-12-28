@@ -1,0 +1,8 @@
+*.txt text eol=lf
+LICENSES/*.txt -text
+licenses.sha256 text eol=lf
+*.png binary
+*.glb binary
+*.blend binary
+*.webp binary
+*.gif binary
