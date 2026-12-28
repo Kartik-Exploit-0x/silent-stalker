@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" role="img" aria-label="CN2 via SW2 to VOUT. USB through charger. Regulated logic, camera and motor branches.">
+<rect width="900" height="245" rx="12" fill="#081827"/>
+<g stroke="#5dd2e9" fill="none" stroke-width="2"><path d="M150 58H310V180H165 M389 115H468V49H518 M468 115H518 M468 115V184H518 M693 49H716V184H693"/></g>
+<g font-family="monospace" font-size="17" fill="#eaf5ff"><text x="26" y="64">CN2 → SW2</text><text x="26" y="186">USB → TP4056</text><text x="324" y="119">VOUT</text><text x="531" y="55">U3 → ESP32-S3</text><text x="531" y="121">1.5 / 2.8 V → U5</text><text x="531" y="190">H1–H4 → Q2–Q5</text><text x="729" y="55">↔ MPU-6050</text><text x="729" y="190">Gate signals</text><text x="26" y="227" fill="#ffca89">Concept only · U2 / Q1 protection unresolved · Keep power disconnected</text></g></svg>

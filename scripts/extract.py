@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025-2026 Kartikey Verma
+# SPDX-License-Identifier: GPL-3.0-only
 """Read native mil coordinates. Run from repository root with private sources present."""
 from pathlib import Path
 import zipfile, json, math, hashlib, openpyxl, pymupdf, cmath
