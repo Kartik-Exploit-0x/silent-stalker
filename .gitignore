@@ -9,3 +9,5 @@ __pycache__/
 hardware/**/*.pdf
 website/public/
 release/
+website/review-assets/
+website/review-dist/
