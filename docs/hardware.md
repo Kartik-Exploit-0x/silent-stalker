@@ -31,4 +31,4 @@ All 77 board reference names occur on the expected assembly drawing side. The wo
 
 The nominal stack sums to about 1.600 mm including masks. There are 594 top and 255 bottom straight segments, two copper arcs, 75 vias and two GND pours. The visualization uses straight chords for the two short copper arcs and excludes pours, exact hole plating and silk. It samples motor-slot arcs at intervals of at most three degrees, bridges path gaps up to 0.1271 mm and cleans self-intersections. Body dimensions, lead forms, motor heights, propellers, shield graphics, solder and colors are illustrative. No vendor solids, lens or battery are represented. Check RF clearance independently.
 
-The alternate MINI CAM DRONE 2 export includes KiCad projects, 16 Gerber files and two drill files. Revision equivalence and completeness are unconfirmed. No fabrication set or STEP export is approved.
+The [alternate MINI CAM DRONE 2 export](https://github.com/Kartik-Exploit-0x/silent-stalker/tree/main/hardware/gerbers) includes a KiCad job file, 16 Gerber files and two drill files. Revision equivalence and completeness are unconfirmed. No fabrication set or STEP export is approved.

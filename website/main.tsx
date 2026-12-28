@@ -27,9 +27,9 @@ function App(){
  const [s,set]=useState(initial),[light,theme]=useState(false)
  const pick=(refName:string)=>set(v=>({...v,refName,rotate:false}))
  const p=parts[s.refName]
- const repo=import.meta.env.VITE_REPO_URL
+ const repo=import.meta.env.VITE_REPO_URL||'https://github.com/Kartik-Exploit-0x/silent-stalker'
  return <main className={light?'light':''}>
- <header className="flex items-center justify-between flex-wrap gap-4"><a href="#lab" className="brand">⌖　KV / Robotics</a><nav className="flex gap-5 items-center flex-wrap"><a href="#hardware">Hardware</a><a href="#docs">Guides</a><a href="#files">Files</a>{repo&&<a href={repo}>GitHub</a>}<button onClick={()=>theme(!light)}>{light?'Dark':'Light'}</button></nav></header>
+ <header className="flex items-center justify-end flex-wrap gap-4"><nav className="flex gap-5 items-center flex-wrap"><a href="#hardware">Hardware</a><a href="#docs">Guides</a><a href="#files">Files</a>{repo&&<a href={repo}>GitHub</a>}<button onClick={()=>theme(!light)}>{light?'Dark':'Light'}</button></nav></header>
  <section id="lab">
  <div className="stage">
  <motion.div className="title" initial={{opacity:reduced?1:0,y:reduced?0:14}} animate={{opacity:1,y:0}}>
@@ -47,17 +47,14 @@ function App(){
  <div><strong>{p.value}</strong>　{systems[s.refName]||p.footprint} · {p.side===1?'Top':'Bottom'}<br/><small>{[...new Set(Object.values(p.nets).filter(n=>n.startsWith('GPIO')))].join(' ')||p.footprint}</small></div></div>
  <p className="hint">Drag to orbit · Scroll to zoom · Right-drag to pan · Bodies and propellers approximate</p>
  </section>
- <section id="hardware"><small>Electrical architecture</small><h2>Follow the board</h2>
+ <section id="hardware"><small>Electrical architecture</small><h2>How the board works</h2><img className="my-6 w-full max-w-5xl" src="./media/diagrams/power.svg" alt="Power and signal paths between the supply, controller, camera, IMU and motor switches"/>
  <p className="warn">Keep USB and battery disconnected. The protection circuit needs review. Flight validation is pending.</p>
  <div className="flex flex-wrap gap-2">{Object.entries(systems).slice(0,13).map(([r,text])=><a key={r} className="chip" href="#lab" onClick={()=>pick(r)}>{r} · {text.split(' ·')[0]}</a>)}</div>
  <article dangerouslySetInnerHTML={{__html:marked.parse(guide) as string}}/></section>
- <section id="docs"><h2>Development log</h2>
- <p>27 Oct 2025 · MINI CAM DRONE design. The author reports an assembled N16R8 prototype.</p><p>In review · Protection wiring, storage and ADC conflicts.</p><p>Planned · Corrected revision, bench measurements and flight validation.</p>
- <h2>Guides</h2>{[safety,setup,contribute].map((md,i)=><details key={i}><summary>{['Safety and assembly','Diagnostics and troubleshooting','Contributing'][i]}</summary><article dangerouslySetInnerHTML={{__html:marked.parse(md) as string}}/></details>)}</section>
- <section id="files"><h2>Project files</h2><p>{repo?'Repository linked above.':'Private preview · GitHub and Pages publication pending.'}</p>
+ <section id="docs"><h2>Guides</h2>{[safety,setup,contribute].map((md,i)=><details key={i}><summary>{['Safety and assembly','Diagnostics and troubleshooting','Contributing'][i]}</summary><article dangerouslySetInnerHTML={{__html:marked.parse(md) as string}}/></details>)}</section>
+ <section id="files"><h2>Project files</h2><p>The Gerber archive is for inspection only. Its revision is unconfirmed.</p>
  {__assets.map(a=><a className="download" key={a} download href={'./'+a}>{a}　↓</a>)}
  <footer>© 2025–2026 Kartikey Verma · Hardware CERN-OHL-S-2.0 · Code GPL-3.0-only · Media and documentation CC BY-SA 4.0</footer></section>
  </main>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
-

@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0-alpha · private candidate
+## v0.1.0-alpha · hardware preview
 
 SILENT STALKER — Experimental Hardware Preview
 

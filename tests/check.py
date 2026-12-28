@@ -8,7 +8,8 @@ def verify(manifest,optional=False):
   if optional and not Path(path).exists():continue
   assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==digest,path
 verify('licenses.sha256')
-verify('hardware/SHA256SUMS',True)
+verify('hardware/SHA256SUMS')
+verify('hardware/gerbers/SHA256SUMS')
 data=json.loads(Path('hardware/pcb/board.json').read_bytes())
 assert len(data['parts'])==77 and len(data['LINE'])==849 and len(data['VIA'])==75
 with open('models/gltf/stalker.glb','rb') as f:

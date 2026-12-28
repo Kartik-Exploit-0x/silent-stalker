@@ -1,4 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" role="img" aria-label="CN2 via SW2 to VOUT. USB through charger. Regulated logic, camera and motor branches.">
-<rect width="900" height="245" rx="12" fill="#081827"/>
-<g stroke="#5dd2e9" fill="none" stroke-width="2"><path d="M150 58H310V180H165 M389 115H468V49H518 M468 115H518 M468 115V184H518 M693 49H716V184H693"/></g>
-<g font-family="monospace" font-size="17" fill="#eaf5ff"><text x="26" y="64">CN2 → SW2</text><text x="26" y="186">USB → TP4056</text><text x="324" y="119">VOUT</text><text x="531" y="55">U3 → ESP32-S3</text><text x="531" y="121">1.5 / 2.8 V → U5</text><text x="531" y="190">H1–H4 → Q2–Q5</text><text x="729" y="55">↔ MPU-6050</text><text x="729" y="190">Gate signals</text><text x="26" y="227" fill="#ffca89">Concept only · U2 / Q1 protection unresolved · Keep power disconnected</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 630" role="img" aria-labelledby="title desc">
+<title id="title">Power and signal paths</title>
+<desc id="desc">Battery through switch and USB through charger meet at VOUT. The rail branches to motor headers, the controller regulator and two camera supplies. The controller reads the IMU and drives the motor switches.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102539"/><stop offset="1" stop-color="#071321"/></linearGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#284357"/></pattern>
+ <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#52ddcd"/></marker>
+ <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#96baff"/></marker>
+ <style>text{font-family:Arial,sans-serif;fill:#eff8ff;font-size:22px;font-weight:600}.tag{font:17px monospace;fill:#a7c1d6}.power,.signal{stroke:#52ddcd;stroke-width:3;fill:none;stroke-linejoin:round;marker-end:url(#p)}.signal{stroke:#96baff;stroke-dasharray:7 5;marker-end:url(#s)}.node{fill:#11283c;stroke:#3b566d;stroke-width:1.5}.label{font:18px Arial,sans-serif;fill:#bdd0e3}</style>
+</defs>
+<rect width="1100" height="630" rx="20" fill="url(#bg)"/><rect width="1100" height="630" rx="20" fill="url(#grid)" opacity=".55"/>
+<text x="40" y="56" style="font-size:30px">Power and signal paths</text>
+<path class="power" d="M713 48h48"/><text class="label" x="774" y="54">Power</text>
+<path class="signal" d="M865 48h48"/><text class="label" x="925" y="54">Data / control</text>
+<path d="M40 85H1060" stroke="#304a60"/>
+<g class="power">
+ <path d="M205 194H246"/><path d="M205 484H246"/>
+ <path d="M426 194H460Q474 194 474 208V290"/><path d="M426 484H460Q474 484 474 470V390"/>
+ <path d="M548 340H586V160Q586 149 597 149H631"/>
+ <path d="M586 340H631"/><path d="M586 340V521Q586 532 597 532H631"/>
+ <path d="M818 149H870"/><path d="M818 340H870"/><path d="M818 532H870"/>
+</g>
+<circle cx="586" cy="340" r="5" fill="#52ddcd"/>
+<g class="signal">
+ <path d="M966 290V200"/><path d="M966 390V482" marker-start="url(#s)"/>
+ <path d="M871 375H845V434H753" marker-start="url(#s)"/>
+</g>
+<g class="node">
+ <rect x="40" y="145" width="165" height="98" rx="14"/><rect x="40" y="435" width="165" height="98" rx="14"/>
+ <rect x="247" y="145" width="179" height="98" rx="14"/><rect x="247" y="435" width="179" height="98" rx="14"/>
+ <rect x="632" y="100" width="186" height="98" rx="14"/><rect x="632" y="291" width="186" height="98" rx="14"/><rect x="632" y="483" width="186" height="98" rx="14"/>
+ <rect x="871" y="100" width="189" height="98" rx="14"/><rect x="871" y="483" width="189" height="98" rx="14"/>
+ <rect x="632" y="411" width="120" height="46" rx="10"/>
+</g>
+<rect x="400" y="291" width="148" height="98" rx="16" fill="#113c42" stroke="#52ddcd" stroke-width="2"/>
+<rect x="871" y="291" width="189" height="98" rx="16" fill="#1b3557" stroke="#96baff" stroke-width="2"/>
+<g text-anchor="middle">
+ <text x="122" y="189">Battery</text><text class="tag" x="122" y="219">CN2</text>
+ <text x="336" y="189">Switch</text><text class="tag" x="336" y="219">SW2</text>
+ <text x="122" y="479">USB-C</text><text class="tag" x="122" y="509">USB1</text>
+ <text x="336" y="479">Charger</text><text class="tag" x="336" y="509">U1 · TP4056</text>
+ <text x="474" y="335" style="fill:#7bf4de">VOUT</text><text class="tag" x="474" y="365">Main rail</text>
+ <text x="725" y="144">Four motors</text><text class="tag" x="725" y="174">H1–H4</text>
+ <text x="966" y="144">Motor switches</text><text class="tag" x="966" y="174">Q2–Q5</text>
+ <text x="725" y="335">3.3 V regulator</text><text class="tag" x="725" y="365">U3 · XC6220</text>
+ <text x="966" y="335">ESP32-S3</text><text class="tag" x="966" y="365">U8</text>
+ <text x="725" y="527">Camera rails</text><text class="tag" x="725" y="557">1.5 V · 2.8 V</text>
+ <text x="966" y="527">Camera flex</text><text class="tag" x="966" y="557">U5 · 24 pins</text>
+ <text x="692" y="440" style="font-size:18px">MPU-6050</text>
+ <text x="799" y="425" class="tag">I²C</text>
+</g>
+</svg>

@@ -1,3 +1,3 @@
-# hardware/schematics
+# Schematic
 
-Local original retained outside Git. See hardware/SHA256SUMS and THIRD_PARTY_NOTICES.md.
+[Download Schematic](Cam-Drone-ESP32-S3-N16R8-Schematic.pdf) · [Hardware notes](../../docs/hardware.md) · [License](../../LICENSE.md)

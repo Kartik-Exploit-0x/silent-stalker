@@ -11,7 +11,7 @@ Copyright © 2025–2026 Kartikey Verma, original contributions only. The follow
 
 When files are copied into the site or a release they keep their original terms. Hardware design information in visualizations remains subject to its hardware terms where applicable. Original executable code embedded in a document remains GPL-3.0-only. Facts, identifiers and checksums carry no new claim. Metadata never overrides an upstream notice.
 
-**Hardware.** You may redistribute and modify original hardware sources and make products under CERN-OHL-S-2.0. Keep notices, document changes and dates, and meet Complete Source and applicable Source Location obligations when conveying sources or products. No public Source Location is designated for this private review.
+**Hardware.** You may redistribute and modify original hardware sources and make products under CERN-OHL-S-2.0. Keep notices, document changes and dates, and meet Complete Source and applicable Source Location obligations when conveying sources or products. The [source repository](https://github.com/Kartik-Exploit-0x/silent-stalker) includes the original engineering files and a separately identified Gerber archive.
 
 **Software.** You may redistribute and modify original code under GNU GPL version 3 only, as published by the Free Software Foundation. Supply applicable notices, license and corresponding source with distributed builds as required. Preserve dependency terms.
 

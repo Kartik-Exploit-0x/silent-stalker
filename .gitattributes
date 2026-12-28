@@ -6,3 +6,7 @@ licenses.sha256 text eol=lf
 *.blend binary
 *.webp binary
 *.gif binary
+*.epro2 binary
+*.xlsx binary
+*.pdf binary
+*.zip binary

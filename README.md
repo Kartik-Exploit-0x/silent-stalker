@@ -14,11 +14,19 @@
 
 ![Silent rotating reconstruction](media/animations/inspection.gif)
 
-## Inside the board
+## Hardware downloads
+
+[EasyEDA project](hardware/easyeda/Cam-Drone-ESP32-S3-N16R8.epro2) · [Schematic PDF](hardware/schematics/Cam-Drone-ESP32-S3-N16R8-Schematic.pdf) · [Assembly PDF](hardware/assembly/Cam-Drone-ESP32-S3-N16R8-Assembly.pdf) · [BOM spreadsheet](hardware/bom/Cam-Drone-ESP32-S3-N16R8-BOM.xlsx)
+
+[Gerbers and drills](hardware/gerbers/mini-cam-drone-2-reference.zip) come from a separate KiCad export labeled MINI CAM DRONE 2. Its revision is unconfirmed. [Read the comparison](hardware/gerbers/README.md) before using these files for inspection.
+
+## How the board works
 
 The design calls for ESP32-S3-WROOM-1-N16R2. The author reports an installed N16R8 with 16 MB flash and 8 MB PSRAM. The workbook lists 73 parts. The four 8520 motors appear separately in assembly data.
 
-![Conceptual electrical paths](media/diagrams/power.svg)
+The motors draw power directly from VOUT. The ESP32 controls each motor through a separate switch. Two smaller regulators supply the camera interface.
+
+![Power from USB and the cell branches to the ESP32, camera and four motors. The ESP32 reads the IMU and controls the motor switches.](media/diagrams/power.svg)
 
 | GPIO | Design connection |
 | --- | --- |
@@ -31,7 +39,7 @@ The design calls for ESP32-S3-WROOM-1-N16R2. The author reports an installed N16
 | 38 | Voltage divider on a non-ADC pin |
 | 0 / EN | Boot / reset |
 
-These assignments describe source nets only. See [placement and routing data](hardware/pcb/board.json). Gerbers, STEP and production approval remain pending. Local originals are listed in the [integrity manifest](hardware/SHA256SUMS) and excluded from redistribution.
+These assignments describe source nets only. See [placement and routing data](hardware/pcb/board.json). The STEP model and fabrication review are pending.
 
 | Component side | Reverse side |
 | --- | --- |
@@ -46,14 +54,6 @@ The model uses source positions and approximate bodies. Display units are millim
 ## Reproduce the preview
 
 In website, run `npm ci`, `npm run build` and `npm run preview` with Node 24. GitHub Pages is pending approval. The viewer works locally without a backend. In firmware, run `python -m platformio run` with [the pinned toolchain](firmware/README.md). Do not upload to V1.0.
-
-## Development record
-
-- 27 October 2025 — MINI CAM DRONE originated.
-- V1.0 — Author reports a physical prototype. Board review identified protection, storage and ADC blockers.
-- v0.1.0-alpha — Local hardware preview, offline builds and inspection media. [Next engineering steps](ROADMAP.md).
-
-[Contribute](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [Commercial options](docs/commercial.md)
 
 ## Attribution and terms
 

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2025-2026 Kartikey Verma
 # SPDX-License-Identifier: GPL-3.0-only
-name: Private preview checks
+name: Hardware and software checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -23,5 +23,5 @@ jobs:
       - run: git archive -o silent-stalker.zip HEAD
       - uses: actions/upload-artifact@v4
         with:
-          name: private-preview
+          name: silent-stalker-preview
           path: silent-stalker.zip

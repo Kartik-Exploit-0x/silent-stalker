@@ -12,4 +12,4 @@ Local Chrome tested the private build at 1440 × 940 and 390 × 844 with reduced
 
 ## Unresolved
 
-Keep power disconnected. Battery protection, GPIO38 ADC, N16R8 storage conflict, camera pin functions, motor order, physical assembly and manufacturing validation remain open. No flight, autonomous feature or certification is claimed. Hold public release for author approval and third-party clearance. Upload is owner-managed.
+Keep power disconnected. Battery protection, GPIO38 ADC, N16R8 storage conflict, camera pin functions, motor order, physical assembly and manufacturing validation remain open. No flight, autonomous feature or certification is claimed. Author-approved publication includes the four original files and the separately identified Gerber archive. Third-party permissions remain subject to review.

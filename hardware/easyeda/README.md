@@ -1,3 +1,3 @@
-# hardware/easyeda
+# EasyEDA Pro project
 
-Local original retained outside Git. See hardware/SHA256SUMS and THIRD_PARTY_NOTICES.md.
+[Download EasyEDA Pro project](Cam-Drone-ESP32-S3-N16R8.epro2) · [Hardware notes](../../docs/hardware.md) · [License](../../LICENSE.md)
