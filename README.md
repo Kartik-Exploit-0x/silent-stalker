@@ -1,4 +1,4 @@
-# SILENT STALKER — Experimental Hardware Preview
+# SILENT STALKER 
 
 ![SILENT STALKER product banner](media/banners/hero.webp)
 
