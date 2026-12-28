@@ -1,0 +1,11 @@
+.work/
+node_modules/
+dist/
+.pio/
+__pycache__/
+*.blend1
+*.epro2
+*.xlsx
+hardware/**/*.pdf
+website/public/
+release/
